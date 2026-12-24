@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Akwikpe Aldred, Front-end Developer: projects, skills, education and contact.">
+<title>Akwikpe Aldred, Front-end Developer</title>
+<script>
+if (!document.querySelector('meta[name="viewport"]')) {
+  const m = document.createElement("meta");
+  m.name = "viewport";
+  m.content = "width=device-width, initial-scale=1";
+  document.head.appendChild(m);
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: "#EDE4D3",
+        ink: "#1F262B",
+        navy: "#102636",
+        orange: "#C4633C",
+        rust: "#9E4526",
+        sand: "#D8CCB6"
+      },
+      fontFamily: { sans: ['"Bricolage Grotesque"', "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+ html{scroll-behavior:smooth}
+ /* keeps text large even if the phone shows a wide page */
+ @media(max-width:1023px){html{font-size:clamp(16px,2.4vw,23px)}}
+ section{scroll-margin-top:4rem}
+ body{background:#EDE4D3;color:#1F262B;overflow-x:hidden}
+ :focus-visible{outline:3px solid #C4633C;outline-offset:4px}
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body class="font-sans antialiased">
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react=window.React</script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.468.0/dist/umd/lucide-react.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+
+<script type="text/plain" id="app">
+const { useState } = React;
+const { motion, MotionConfig, useScroll } = window.Motion;
+const { Menu, X, ArrowUpRight, Github } = window.LucideReact;
+
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const PHOTO = "https://i.postimg.cc/dVB1dKPW/file-0000000099d091f48c90382728b7a7ab.png";
+const ARC_SHOT = "https://i.postimg.cc/cJQ1BynJ/Screenshot-20261223-095626-Chrome.jpg";
+const SKILLNEXX_SHOT = "https://i.postimg.cc/VvRPJmpX/Screenshot-20261223-101525-Brave.jpg";
+const EMAIL = "akwikpealdred@gmail.com";
+const LINKEDIN = "";   // add a profile link later and it appears
+const GITHUB = "https://github.com/mashallah1";
+const XLINK = "https://x.com/Aldred999";
+
+const skills = [
+  ["HTML","Markup"], ["CSS","Styling"], ["JavaScript","Language"], ["TypeScript","Language"],
+  ["React","Library"], ["Next.js","Framework"], ["Tailwind CSS","Styling"]
+];
+
+const projects = [
+  {
+    title: "Arc Payroll", image: ARC_SHOT,
+    description: "A payroll web app for stablecoin payments, running on Arc testnet.",
+    details: [
+      ["Interface","A wallet-connected dashboard for creating payrolls and viewing the ones running on testnet."],
+      ["Functionality","Set a pay schedule, add employees with a salary and local currency, and deposit USDC into escrow. Any wallet can trigger payday when it is due."],
+      ["Development considerations","Funds stay locked while a payroll is pending, so the employer cannot withdraw them."]
+    ],
+    tech: ["Arc testnet","USDC","Smart contracts","Wallet connection"],
+    live: "https://arc-payroll.netlify.app/", source: GITHUB
+  },
+  {
+    title: "Skillnexx", image: SKILLNEXX_SHOT,
+    description: "A website for online digital-skills courses, shown on the site as SkillNest. It presents courses in coding, design, data and marketing.",
+    details: [
+      ["Finding a course","Course search, subject filters and learning paths."],
+      ["Information","Sections on how cohorts work, teachers and pricing, plus an email form for cohort dates."]
+    ],
+    tech: [], // add once confirmed
+    live: "https://skillnexx.netlify.app/", source: GITHUB
+  }
+];
+
+const education = [
+  ["Delta State University (DELSU)","Bachelor of Science (B.Sc.), Anatomy"],
+  ["Panthera Org Tech","Certified Front-end Developer"]
+];
+
+// Add entries here and the Experience section appears
+const experience: { role: string; period: string; summary: string }[] = [];
+/* ================================== */
+
+const wrap = "mx-auto max-w-7xl px-6";
+const h2 = "text-6xl font-extrabold tracking-tight lg:text-7xl";
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+
+function go(e: any, id: string) {
+  e.preventDefault();
+  document.getElementById(id)?.scrollIntoView();
+}
+
+function Reveal({ children, x = 0, delay = 0 }: any) {
+  return (
+    <motion.div initial={{ opacity: 0, x, y: x ? 0 : 50 }} whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, delay }}>
+      {children}
+    </motion.div>
+  );
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  return (
+    <header className="sticky top-0 z-20 bg-navy text-cream">
+      <nav aria-label="Main" className={wrap + " flex flex-wrap items-center justify-between py-4"}>
+        <a href="#top" onClick={e => go(e, "top")} className="text-2xl font-extrabold">AA.</a>
+        <button className="p-1 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
+          {open ? <X size={32} /> : <Menu size={32} />}
+        </button>
+        <ul className={(open ? "flex" : "hidden") + " w-full flex-col gap-5 py-6 text-3xl lg:flex lg:w-auto lg:flex-row lg:gap-8 lg:py-0 lg:text-base"}>
+          {["About","Skills","Projects","Education","Contact"].map(l => (
+            <li key={l}>
+              <a href={"#" + l.toLowerCase()} onClick={e => { go(e, l.toLowerCase()); setOpen(false); }}
+                className="border-b-2 border-transparent pb-1 hover:border-orange">{l}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <motion.div aria-hidden="true" className="h-1 origin-left bg-orange" style={{ scaleX: scrollYProgress }} />
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="bg-navy text-cream">
+      <div className={wrap + " grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[7fr_5fr]"}>
+        <div>
+          <h1 className="text-[20vw] font-extrabold uppercase leading-[0.85] tracking-tighter lg:text-[9rem]">
+            {["Akwikpe","Aldred"].map((w, i) => (
+              <span key={w} className="block overflow-hidden pt-2">
+                <motion.span className={"block " + (i ? "text-orange" : "")} initial={{ y: "110%" }} animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: i * 0.15 }}>{w}</motion.span>
+              </span>
+            ))}
+          </h1>
+          <p className="mt-6 text-3xl">Front-end Developer</p>
+        </div>
+
+        <div className="relative mx-auto w-[88%] max-w-md lg:max-w-none">
+          <motion.div aria-hidden="true" className="absolute inset-0 rounded-t-full border-2 border-sand"
+            initial={{ x: 0, y: 0 }} animate={{ x: 20, y: -20 }} transition={{ duration: 0.9, delay: 0.6 }} />
+          <motion.div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-orange"
+            initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}>
+            <img src={PHOTO} alt="Portrait of Akwikpe Aldred" className="h-full w-full object-cover object-top" />
+          </motion.div>
+          <div aria-hidden="true" className="relative -mx-4 h-3 bg-sand" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="bg-orange text-ink">
+      <div className={wrap + " py-20"}>
+        <h2 className={h2 + " mb-10"}>Skills</h2>
+        <ul>
+          {skills.map(([name, type], i) => (
+            <li key={name} className="border-t-2 border-ink">
+              <Reveal x={i % 2 ? 80 : -80}>
+                <motion.div whileHover={{ x: 16 }} whileTap={{ x: 16 }} className="flex flex-wrap items-baseline justify-between gap-2 py-5">
+                  <span className="text-5xl font-extrabold tracking-tight lg:text-7xl">{name}</span>
+                  <span className="text-lg font-medium">{type}</span>
+                </motion.div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Project({ p }: { p: any }) {
+  return (
+    <article className="border-t border-sand/30 py-14">
+      <h3 className="mb-8 text-6xl font-extrabold tracking-tight lg:text-8xl">{p.title}</h3>
+      <motion.a href={p.live} {...ext} aria-label={"Open " + p.title} className="block overflow-hidden border border-sand/40"
+        initial={{ scale: 0.88 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} whileHover={{ y: -8 }} whileTap={{ scale: 0.97 }}>
+        <img src={p.image} alt={p.title + " screenshot"} className="w-full" />
+      </motion.a>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <p className="text-2xl leading-snug">{p.description}</p>
+          <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
+            {p.tech.map((t: string) => <li key={t} className="border border-sand/50 px-3 py-1">{t}</li>)}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3 text-lg">
+            <a href={p.live} {...ext} className="flex items-center gap-2 bg-orange px-6 py-4 font-semibold text-ink transition-colors hover:bg-cream">Live site <ArrowUpRight size={20} /></a>
+            <a href={p.source} {...ext} className="flex items-center gap-2 border border-sand px-6 py-4 transition-colors hover:bg-ink"><Github size={20} /> Source on GitHub</a>
+          </div>
+        </div>
+        <dl className="space-y-6 text-lg">
+          {p.details.map(([k, v]: string[]) => (
+            <div key={k}><dt className="font-bold text-orange">{k}</dt><dd className="mt-1 text-cream/90">{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
+
+function App() {
+  const links = [
+    ["Email", EMAIL && "mailto:" + EMAIL],
+    ["LinkedIn", LINKEDIN],
+    ["GitHub", GITHUB],
+    ["X", XLINK]
+  ].filter(([, href]) => href);
+  return (
+    <MotionConfig reducedMotion="user">
+      <Nav />
+      <main id="top">
+        <Hero />
+
+        <section id="about">
+          <div className={wrap + " py-20"}>
+            <Reveal>
+              <h2 className={h2 + " mb-8 text-rust"}>About</h2>
+              <p className="max-w-4xl text-3xl leading-snug lg:text-5xl">I’m Akwikpe Aldred, a front-end developer interested in building functional, responsive and user-focused web applications. I work with modern frontend technologies, translating ideas into practical digital experiences.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <Skills />
+
+        <section id="projects" className="bg-navy text-cream">
+          <div className={wrap + " pb-8 pt-20"}>
+            <h2 className={h2 + " mb-12"}>Selected projects</h2>
+            {projects.map(p => <Reveal key={p.title}><Project p={p} /></Reveal>)}
+          </div>
+        </section>
+
+        <section id="education">
+          <div className={wrap + " py-20"}>
+            <h2 className={h2 + " mb-12 text-rust"}>Education</h2>
+            <ul className="border-l-4 border-orange">
+              {education.map(([school, award], i) => (
+                <li key={school} className="relative pb-12 pl-8 last:pb-0">
+                  <span aria-hidden="true" className="absolute -left-[12px] top-2 h-5 w-5 rounded-full bg-orange" />
+                  <Reveal delay={i * 0.15}>
+                    <h3 className="text-3xl font-bold lg:text-4xl">{school}</h3>
+                    <p className="mt-3 text-xl">{award}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {experience.length > 0 && (
+          <section id="experience">
+            <div className={wrap + " pb-20"}>
+              <h2 className={h2 + " mb-12 text-rust"}>Experience</h2>
+              {experience.map(x => (
+                <div key={x.role} className="border-t border-ink/30 py-8">
+                  <h3 className="text-3xl font-bold">{x.role}</h3>
+                  <p>{x.period}</p>
+                  <p className="mt-2">{x.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section id="contact" className="bg-ink text-cream">
+          <div className={wrap + " py-20"}>
+            <h2 className={h2 + " mb-10"}>Contact</h2>
+            <ul>
+              {links.map(([label, href], i) => (
+                <li key={label} className="border-t border-sand/30">
+                  <Reveal delay={i * 0.1}>
+                    <a href={href} {...ext} className="flex items-center justify-between py-6 text-4xl font-bold transition-all hover:pl-4 hover:text-orange">{label} <ArrowUpRight size={36} /></a>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer className="bg-ink text-cream"><div className={wrap + " py-8"}>© {new Date().getFullYear()} Akwikpe Aldred</div></footer>
+    </MotionConfig>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
+</script>
+
+<script>
+const out = Babel.transform(document.getElementById("app").textContent, {
+  filename: "app.tsx",
+  presets: ["typescript", "react"]
+});
+new Function(out.code)();
+</script>
+</body>
+</html>​https://i.postimg.cc/dVB1dKPW/file-0000000099d091f48c90382728b7a7ab.png<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portfolio of Akwikpe Aldred, Front-end Developer: projects, skills, education and contact.">
+<title>Akwikpe Aldred, Front-end Developer</title>
+<script>
+if (!document.querySelector('meta[name="viewport"]')) {
+  const m = document.createElement("meta");
+  m.name = "viewport";
+  m.content = "width=device-width, initial-scale=1";
+  document.head.appendChild(m);
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        cream: "#EDE4D3",
+        ink: "#1F262B",
+        navy: "#102636",
+        orange: "#C4633C",
+        rust: "#9E4526",
+        sand: "#D8CCB6"
+      },
+      fontFamily: { sans: ['"Bricolage Grotesque"', "sans-serif"] }
+    }
+  }
+}
+</script>
+<style>
+ html{scroll-behavior:smooth}
+ /* keeps text large even if the phone shows a wide page */
+ @media(max-width:1023px){html{font-size:clamp(16px,2.4vw,23px)}}
+ section{scroll-margin-top:4rem}
+ body{background:#EDE4D3;color:#1F262B;overflow-x:hidden}
+ :focus-visible{outline:3px solid #C4633C;outline-offset:4px}
+ @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body class="font-sans antialiased">
+<div id="root"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>window.react=window.React</script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide-react@0.468.0/dist/umd/lucide-react.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+
+<script type="text/plain" id="app">
+const { useState } = React;
+const { motion, MotionConfig, useScroll } = window.Motion;
+const { Menu, X, ArrowUpRight, Github } = window.LucideReact;
+
+/* ===== EDIT YOUR DETAILS HERE ===== */
+const PHOTO = "https://i.postimg.cc/dVB1dKPW/file-0000000099d091f48c90382728b7a7ab.png";
+const ARC_SHOT = "https://i.postimg.cc/cJQ1BynJ/Screenshot-20261223-095626-Chrome.jpg";
+const SKILLNEXX_SHOT = "https://i.postimg.cc/VvRPJmpX/Screenshot-20261223-101525-Brave.jpg";
+const EMAIL = "akwikpealdred@gmail.com";
+const LINKEDIN = "";   // add a profile link later and it appears
+const GITHUB = "https://github.com/mashallah1";
+const XLINK = "https://x.com/Aldred999";
+
+const skills = [
+  ["HTML","Markup"], ["CSS","Styling"], ["JavaScript","Language"], ["TypeScript","Language"],
+  ["React","Library"], ["Next.js","Framework"], ["Tailwind CSS","Styling"]
+];
+
+const projects = [
+  {
+    title: "Arc Payroll", image: ARC_SHOT,
+    description: "A payroll web app for stablecoin payments, running on Arc testnet.",
+    details: [
+      ["Interface","A wallet-connected dashboard for creating payrolls and viewing the ones running on testnet."],
+      ["Functionality","Set a pay schedule, add employees with a salary and local currency, and deposit USDC into escrow. Any wallet can trigger payday when it is due."],
+      ["Development considerations","Funds stay locked while a payroll is pending, so the employer cannot withdraw them."]
+    ],
+    tech: ["Arc testnet","USDC","Smart contracts","Wallet connection"],
+    live: "https://arc-payroll.netlify.app/", source: GITHUB
+  },
+  {
+    title: "Skillnexx", image: SKILLNEXX_SHOT,
+    description: "A website for online digital-skills courses, shown on the site as SkillNest. It presents courses in coding, design, data and marketing.",
+    details: [
+      ["Finding a course","Course search, subject filters and learning paths."],
+      ["Information","Sections on how cohorts work, teachers and pricing, plus an email form for cohort dates."]
+    ],
+    tech: [], // add once confirmed
+    live: "https://skillnexx.netlify.app/", source: GITHUB
+  }
+];
+
+const education = [
+  ["Delta State University (DELSU)","Bachelor of Science (B.Sc.), Anatomy"],
+  ["Panthera Org Tech","Certified Front-end Developer"]
+];
+
+// Add entries here and the Experience section appears
+const experience: { role: string; period: string; summary: string }[] = [];
+/* ================================== */
+
+const wrap = "mx-auto max-w-7xl px-6";
+const h2 = "text-6xl font-extrabold tracking-tight lg:text-7xl";
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+
+function go(e: any, id: string) {
+  e.preventDefault();
+  document.getElementById(id)?.scrollIntoView();
+}
+
+function Reveal({ children, x = 0, delay = 0 }: any) {
+  return (
+    <motion.div initial={{ opacity: 0, x, y: x ? 0 : 50 }} whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, delay }}>
+      {children}
+    </motion.div>
+  );
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  return (
+    <header className="sticky top-0 z-20 bg-navy text-cream">
+      <nav aria-label="Main" className={wrap + " flex flex-wrap items-center justify-between py-4"}>
+        <a href="#top" onClick={e => go(e, "top")} className="text-2xl font-extrabold">AA.</a>
+        <button className="p-1 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle menu">
+          {open ? <X size={32} /> : <Menu size={32} />}
+        </button>
+        <ul className={(open ? "flex" : "hidden") + " w-full flex-col gap-5 py-6 text-3xl lg:flex lg:w-auto lg:flex-row lg:gap-8 lg:py-0 lg:text-base"}>
+          {["About","Skills","Projects","Education","Contact"].map(l => (
+            <li key={l}>
+              <a href={"#" + l.toLowerCase()} onClick={e => { go(e, l.toLowerCase()); setOpen(false); }}
+                className="border-b-2 border-transparent pb-1 hover:border-orange">{l}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <motion.div aria-hidden="true" className="h-1 origin-left bg-orange" style={{ scaleX: scrollYProgress }} />
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="bg-navy text-cream">
+      <div className={wrap + " grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[7fr_5fr]"}>
+        <div>
+          <h1 className="text-[20vw] font-extrabold uppercase leading-[0.85] tracking-tighter lg:text-[9rem]">
+            {["Akwikpe","Aldred"].map((w, i) => (
+              <span key={w} className="block overflow-hidden pt-2">
+                <motion.span className={"block " + (i ? "text-orange" : "")} initial={{ y: "110%" }} animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: i * 0.15 }}>{w}</motion.span>
+              </span>
+            ))}
+          </h1>
+          <p className="mt-6 text-3xl">Front-end Developer</p>
+        </div>
+
+        <div className="relative mx-auto w-[88%] max-w-md lg:max-w-none">
+          <motion.div aria-hidden="true" className="absolute inset-0 rounded-t-full border-2 border-sand"
+            initial={{ x: 0, y: 0 }} animate={{ x: 20, y: -20 }} transition={{ duration: 0.9, delay: 0.6 }} />
+          <motion.div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-orange"
+            initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.2 }}>
+            <img src={PHOTO} alt="Portrait of Akwikpe Aldred" className="h-full w-full object-cover object-top" />
+          </motion.div>
+          <div aria-hidden="true" className="relative -mx-4 h-3 bg-sand" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="bg-orange text-ink">
+      <div className={wrap + " py-20"}>
+        <h2 className={h2 + " mb-10"}>Skills</h2>
+        <ul>
+          {skills.map(([name, type], i) => (
+            <li key={name} className="border-t-2 border-ink">
+              <Reveal x={i % 2 ? 80 : -80}>
+                <motion.div whileHover={{ x: 16 }} whileTap={{ x: 16 }} className="flex flex-wrap items-baseline justify-between gap-2 py-5">
+                  <span className="text-5xl font-extrabold tracking-tight lg:text-7xl">{name}</span>
+                  <span className="text-lg font-medium">{type}</span>
+                </motion.div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function Project({ p }: { p: any }) {
+  return (
+    <article className="border-t border-sand/30 py-14">
+      <h3 className="mb-8 text-6xl font-extrabold tracking-tight lg:text-8xl">{p.title}</h3>
+      <motion.a href={p.live} {...ext} aria-label={"Open " + p.title} className="block overflow-hidden border border-sand/40"
+        initial={{ scale: 0.88 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }} whileHover={{ y: -8 }} whileTap={{ scale: 0.97 }}>
+        <img src={p.image} alt={p.title + " screenshot"} className="w-full" />
+      </motion.a>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <p className="text-2xl leading-snug">{p.description}</p>
+          <ul aria-label="Technologies" className="mt-6 flex flex-wrap gap-2">
+            {p.tech.map((t: string) => <li key={t} className="border border-sand/50 px-3 py-1">{t}</li>)}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3 text-lg">
+            <a href={p.live} {...ext} className="flex items-center gap-2 bg-orange px-6 py-4 font-semibold text-ink transition-colors hover:bg-cream">Live site <ArrowUpRight size={20} /></a>
+            <a href={p.source} {...ext} className="flex items-center gap-2 border border-sand px-6 py-4 transition-colors hover:bg-ink"><Github size={20} /> Source on GitHub</a>
+          </div>
+        </div>
+        <dl className="space-y-6 text-lg">
+          {p.details.map(([k, v]: string[]) => (
+            <div key={k}><dt className="font-bold text-orange">{k}</dt><dd className="mt-1 text-cream/90">{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
+
+function App() {
+  const links = [
+    ["Email", EMAIL && "mailto:" + EMAIL],
+    ["LinkedIn", LINKEDIN],
+    ["GitHub", GITHUB],
+    ["X", XLINK]
+  ].filter(([, href]) => href);
+  return (
+    <MotionConfig reducedMotion="user">
+      <Nav />
+      <main id="top">
+        <Hero />
+
+        <section id="about">
+          <div className={wrap + " py-20"}>
+            <Reveal>
+              <h2 className={h2 + " mb-8 text-rust"}>About</h2>
+              <p className="max-w-4xl text-3xl leading-snug lg:text-5xl">I’m Akwikpe Aldred, a front-end developer interested in building functional, responsive and user-focused web applications. I work with modern frontend technologies, translating ideas into practical digital experiences.</p>
+            </Reveal>
+          </div>
+        </section>
+
+        <Skills />
+
+        <section id="projects" className="bg-navy text-cream">
+          <div className={wrap + " pb-8 pt-20"}>
+            <h2 className={h2 + " mb-12"}>Selected projects</h2>
+            {projects.map(p => <Reveal key={p.title}><Project p={p} /></Reveal>)}
+          </div>
+        </section>
+
+        <section id="education">
+          <div className={wrap + " py-20"}>
+            <h2 className={h2 + " mb-12 text-rust"}>Education</h2>
+            <ul className="border-l-4 border-orange">
+              {education.map(([school, award], i) => (
+                <li key={school} className="relative pb-12 pl-8 last:pb-0">
+                  <span aria-hidden="true" className="absolute -left-[12px] top-2 h-5 w-5 rounded-full bg-orange" />
+                  <Reveal delay={i * 0.15}>
+                    <h3 className="text-3xl font-bold lg:text-4xl">{school}</h3>
+                    <p className="mt-3 text-xl">{award}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {experience.length > 0 && (
+          <section id="experience">
+            <div className={wrap + " pb-20"}>
+              <h2 className={h2 + " mb-12 text-rust"}>Experience</h2>
+              {experience.map(x => (
+                <div key={x.role} className="border-t border-ink/30 py-8">
+                  <h3 className="text-3xl font-bold">{x.role}</h3>
+                  <p>{x.period}</p>
+                  <p className="mt-2">{x.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section id="contact" className="bg-ink text-cream">
+          <div className={wrap + " py-20"}>
+            <h2 className={h2 + " mb-10"}>Contact</h2>
+            <ul>
+              {links.map(([label, href], i) => (
+                <li key={label} className="border-t border-sand/30">
+                  <Reveal delay={i * 0.1}>
+                    <a href={href} {...ext} className="flex items-center justify-between py-6 text-4xl font-bold transition-all hover:pl-4 hover:text-orange">{label} <ArrowUpRight size={36} /></a>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer className="bg-ink text-cream"><div className={wrap + " py-8"}>© {new Date().getFullYear()} Akwikpe Aldred</div></footer>
+    </MotionConfig>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
+</script>
+
+<script>
+const out = Babel.transform(document.getElementById("app").textContent, {
+  filename: "app.tsx",
+  presets: ["typescript", "react"]
+});
+new Function(out.code)();
+</script>
+</body>
+</html>
